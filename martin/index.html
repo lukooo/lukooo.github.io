@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Martin a kamínky – hra pro 2. třídu s koloběžkou (CZ / SK)</title>
 <meta name="description" content="Hra pro 2. třídu zdarma: na koloběžce Prahou ke stánku s kamínky. Počítání do 100, násobilka, peníze, hodiny, y/i a čtení. Česky i slovensky.">
-<meta name="keywords" content="hra pro 2. třídu, procvičování 2. třída, sčítání a odčítání do 100, malá násobilka, počítání s penězi, hodiny pro děti, tvrdé a měkké souhlásky, párové souhlásky, čtení s porozuměním, koloběžka, kamínky, nerosty pro děti, sbírka kamenů, ametyst, vltavín, český granát, hra pro kluky, Praha, hra pre 2. ročník">
+<meta name="keywords" content="hra pro 2. třídu, procvičování 2. třída, sčítání a odčítání do 100, malá násobilka, počítání s penězi, hodiny pro děti, tvrdé a měkké souhlásky, párové souhlásky, čtení s porozuměním, koloběžka, kamínky, nerosty pro děti, sbírka kamenů, ametyst, vltavín, český granát, hra pro kluky, gymnastika, cvičení na kruzích, Praha, hra pre 2. ročník">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Luděk Koňařík">
 <link rel="canonical" href="https://www.ludek.sk/martin/">
@@ -54,7 +54,7 @@
       "educationalLevel": "2. třída základní školy",
       "learningResourceType": "vzdělávací hra",
       "isFamilyFriendly": true,
-      "keywords": "koloběžka, kamínky, nerosty, Praha, 2. třída, počítání do 100, y/i",
+      "keywords": "koloběžka, kamínky, nerosty, gymnastické kruhy, Praha, 2. třída, počítání do 100, y/i",
       "teaches": ["sčítání a odčítání do 100", "malá násobilka", "počítání s penězi", "hodiny", "měření délky", "geometrické tvary", "tvrdé a měkké souhlásky", "párové souhlásky", "čtení s porozuměním", "druhy vět", "nerosty"],
       "audience": { "@type": "PeopleAudience", "suggestedMinAge": 7, "suggestedMaxAge": 8 },
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CZK" },
@@ -147,6 +147,17 @@ button{font:inherit;border:0;cursor:pointer;color:inherit;background:none}
 .groups{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:480px}
 .groups span{background:#fff;border-radius:14px;padding:6px 8px;font-size:18px;box-shadow:0 3px 0 var(--shadow);letter-spacing:1px}
 .opt.pic{font-size:52px;min-width:96px}
+.card.stage{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 14px;background:linear-gradient(#fef3c7,#fde68a)}
+.stage .rings{width:150px;height:150px}
+.stage .reps{font-size:30px;font-weight:900;color:#92400e;min-width:70px;text-align:center}
+.rings .sw{transform-origin:100px -40px}
+.rings .pp{transform-origin:100px 46px}
+.rings .sw.pull{animation:pull .9s ease-in-out}
+.rings .sw.swing{animation:swingr 1.1s ease-in-out}
+.rings .pp.flip{animation:flip 1s ease-in-out}
+@keyframes pull{50%{transform:translateY(-20px)}}
+@keyframes swingr{25%{transform:rotate(16deg)}75%{transform:rotate(-16deg)}}
+@keyframes flip{to{transform:rotate(360deg)}}
 #gTitle{font-weight:900;font-size:17px;text-align:center}
 @keyframes jump{40%{transform:translateY(-18px)}}
 @keyframes nod{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(-2px)}}
@@ -304,7 +315,7 @@ html[lang="sk"] [lang="cs"].about, html[lang="cs"] [lang="sk"].about{display:non
   <article class="about" lang="cs" id="o-hre">
     <div class="about-card">
       <h2>O hře Martin a kamínky</h2>
-      <p>Martin a kamínky je <strong>vzdělávací hra pro děti ve 2. třídě</strong>. Martin jezdí na koloběžce Prahou a provází ho mluvící krystal Kryštof, který úkoly čte nahlas, chválí a po chybě ukáže nápovědu. Za každou správnou odpověď Martin popojede kolem parku, Karlova mostu a Pražského hradu až ke svému stánku s kamínky. Na konci kola najde nový nerost do sbírky a dostane koruny. Kamínky, které už má, může prodat a za koruny si v garáži koupit novou koloběžku, helmu nebo tričko.</p>
+      <p>Martin a kamínky je <strong>vzdělávací hra pro děti ve 2. třídě</strong>. Martin jezdí na koloběžce Prahou, rád cvičí na kruzích a provází ho mluvící krystal Kryštof, který úkoly čte nahlas, chválí a po chybě ukáže nápovědu. Za každou správnou odpověď Martin popojede kolem parku, Karlova mostu a Pražského hradu až ke svému stánku s kamínky. Na konci kola najde nový nerost do sbírky a dostane koruny. Kamínky, které už má, může prodat a za koruny si v garáži koupit novou koloběžku, helmu nebo tričko.</p>
       <h3>Matematika</h3>
       <ul>
         <li><strong>Do 100:</strong> sčítání a odčítání desítek, s přechodem přes desítku i dvojciferných čísel.</li>
@@ -313,7 +324,8 @@ html[lang="sk"] [lang="cs"].about, html[lang="cs"] [lang="sk"].about{display:non
         <li><strong>Obchod s kamínky:</strong> počítání mincí a kolik vrátit zákazníkovi.</li>
         <li><strong>Hodiny:</strong> celé hodiny, půl, čtvrt a tři čtvrtě.</li>
         <li><strong>Měření a tvary:</strong> měření pravítkem v centimetrech, rovinné útvary a tělesa.</li>
-        <li><strong>Slovní úlohy:</strong> úlohy o Martinovi, koloběžce a kamíncích.</li>
+        <li><strong>Slovní úlohy:</strong> úlohy o Martinovi, koloběžce, kamíncích a cvičení.</li>
+        <li><strong>Cvičení na kruzích:</strong> rychlé počítání. Za každou správnou odpověď Martin na gymnastických kruzích udělá shyb, zhoupne se nebo skočí salto.</li>
       </ul>
       <h3>Český jazyk</h3>
       <ul>
@@ -336,7 +348,7 @@ html[lang="sk"] [lang="cs"].about, html[lang="cs"] [lang="sk"].about{display:non
       <h2>O hre Martin a kamienky</h2>
       <p>Martin a kamienky je <strong>vzdelávacia hra pre deti v 2. ročníku</strong>, pripravená podľa českého učiva 2. triedy. Martin jazdí na kolobežke po Prahe a sprevádza ho hovoriaci kryštál Kryštof. Za každú správnu odpoveď Martin popojde ďalej až k svojmu stánku s kamienkami, nájde nový nerast do zbierky a môže ho predať.</p>
       <ul>
-        <li><strong>Matematika:</strong> sčítanie a odčítanie do 100, malá násobilka, čísla do 100, počítanie s peniazmi, hodiny, meranie a tvary, slovné úlohy.</li>
+        <li><strong>Matematika:</strong> sčítanie a odčítanie do 100, malá násobilka, čísla do 100, počítanie s peniazmi, hodiny, meranie a tvary, slovné úlohy a rýchle počítanie pri cvičení na kruhoch.</li>
         <li><strong>Slovenčina:</strong> tvrdé a mäkké spoluhlásky, párové spoluhlásky a čítanie s porozumením.</li>
       </ul>
       <details><summary>Je hra zadarmo a bez reklám?</summary><p>Áno. Nemá reklamy, nákupy ani registráciu. Postup sa ukladá len v zariadení.</p></details>
@@ -442,7 +454,7 @@ const TX = {
 };
 const t = k => TX[k][L === 'sk' ? 1 : 0];
 const FACTS = {
-  r: [['Na koloběžce vždycky nosím helmu!', 'Na kolobežke vždy nosím prilbu!'], ['Z kopce jezdím pomalu a opatrně.', 'Z kopca jazdím pomaly a opatrne.'],
+  r: [['Na koloběžce vždycky nosím helmu!', 'Na kolobežke vždy nosím prilbu!'], ['Rád cvičím na kruzích. Mám silné ruce!', 'Rád cvičím na kruhoch. Mám silné ruky!'], ['Z kopce jezdím pomalu a opatrně.', 'Z kopca jazdím pomaly a opatrne.'],
     ['V sobotu mám stánek s kamínky. Přijďte nakoupit!', 'V sobotu mám stánok s kamienkami. Príďte nakúpiť!'], ['Moje nejoblíbenější místo je Karlův most.', 'Moje najobľúbenejšie miesto je Karlov most.']],
   b: [['Jsem ametystový krystal. Krystaly rostou velmi pomalu, třeba i tisíce let.', 'Som ametystový kryštál. Kryštály rastú veľmi pomaly, aj tisíce rokov.'],
     ['Nerosty se poznají podle barvy, lesku a tvrdosti.', 'Nerasty sa poznajú podľa farby, lesku a tvrdosti.'],
@@ -684,6 +696,7 @@ const GAMES = [
   { id: 'clock', kind: 'm', host: 'b', icon: '🕒', bg: '#e0f7fa', n: ['Hodiny', 'Hodiny'] },
   { id: 'shape', kind: 'm', host: 'b', icon: '📏', bg: '#ffe9d6', n: ['Měření a tvary', 'Meranie a tvary'] },
   { id: 'word', kind: 'm', host: 'b', icon: '📖', bg: '#ffe6f3', n: ['Slovní úlohy', 'Slovné úlohy'] },
+  { id: 'rings', kind: 'm', host: 'b', icon: '🤸', bg: '#fef3c7', n: ['Cvičení na kruzích', 'Cvičenie na kruhoch'] },
   { id: 'yi', kind: 'l', host: 'b', icon: 'y/i', txt: '#d63c41', bg: '#ffe1e1', n: ['Tvrdé a měkké', 'Tvrdé a mäkké'] },
   { id: 'pair', kind: 'l', host: 'b', icon: 'b/p', txt: '#c2410c', bg: '#ffe9d6', n: ['Párové souhlásky', 'Párové spoluhlásky'] },
   { id: 'sent', kind: 'l', host: 'b', icon: '📚', bg: '#efe6ff', n: ['Čtení', 'Čítanie'] },
@@ -708,7 +721,7 @@ function renderHome() {
   for (const g of GAMES) {
     const b = document.createElement('button'); b.className = 'tile'; b.style.background = g.bg;
     b.innerHTML = `<span class="ic"${g.txt ? ` style="color:${g.txt};font-size:32px"` : ''}>${g.icon}</span><span class="nm">${nm(g)}</span>` + (S.wins[g.id] ? `<span class="st">⭐${S.wins[g.id]}</span>` : '');
-    if (g.id === 'word') { b.style.gridColumn = '1 / -1'; b.style.minHeight = '76px'; b.style.flexDirection = 'row'; b.style.gap = '10px'; }
+    if (g.id === 'word') { b.style.gridColumn = 'span 2'; b.style.minHeight = '76px'; b.style.flexDirection = 'row'; b.style.gap = '10px'; }
     b.onclick = () => { sfx.tap(); startGame(g.id); };
     (g.kind === 'l' ? boxL : boxM).appendChild(b);
   }
@@ -819,7 +832,7 @@ $('#gameHost').onclick = () => G && G.prompt && say(G.prompt);
 $('#homeBtn').onclick = () => { try { speechSynthesis.cancel(); } catch (e) {} G = null; show('home'); renderHome(); };
 const TASKS = {};
 function nextTask() {
-  G.wrong = 0; G.busy = false;
+  G.wrong = 0; G.busy = false; G.onOk = null;
   const area = $('#area'); area.innerHTML = ''; area.scrollTop = 0;
   TASKS[G.id](area, level(G.id));
 }
@@ -828,7 +841,7 @@ async function answer(el, ok, okEl, okText, onWrong) {
   if (ok) {
     G.busy = true; el && el.classList.add('ok'); sfx.ok(); happy(G.host);
     if (G.wrong === 0) G.firstTry++;
-    G.step++; renderDots();
+    G.step++; renderDots(); if (G.onOk) G.onOk();
     await say(okText || PRAISE());
     await sleep(350);
     if (!G) return;
@@ -1097,12 +1110,14 @@ const WORD = {
     () => { const a = rnd(5, 12), b = rnd(2, 8); return [a + b, `Martin našel ${a} kamínků a pak ještě ${b}. Kolik kamínků má?`, `Martin našiel ${a} kamienkov a potom ešte ${b}. Koľko kamienkov má?`, `${a} + ${b} = ${a + b}`]; },
     () => { const a = rnd(9, 19), b = rnd(2, a - 3); return [a - b, `Martin měl ${a} kamínků a ${b} prodal. Kolik kamínků mu zůstalo?`, `Martin mal ${a} kamienkov a ${b} predal. Koľko kamienkov mu zostalo?`, `${a} − ${b} = ${a - b}`]; },
     () => { const a = rnd(2, 9), b = rnd(2, 9); return [a + b, `Martin objel park na koloběžce ${a}krát dopoledne a ${b}krát odpoledne. Kolikrát park objel celkem?`, `Martin sa previezol okolo parku ${a}-krát doobeda a ${b}-krát poobede. Koľkokrát sa previezol okolo parku spolu?`, `${a} + ${b} = ${a + b}`]; },
+    () => { const a = rnd(2, 6), b = rnd(2, 6); return [a + b, `Ráno udělal Martin na kruzích ${a} ${pl(a, 'shyb', 'shyby', 'shybů')} a večer ${b}. Kolik shybů udělal celkem?`, `Ráno urobil Martin na kruhoch ${a} ${pl(a, 'zhyb', 'zhyby', 'zhybov')} a večer ${b}. Koľko zhybov urobil spolu?`, `${a} + ${b} = ${a + b}`]; },
     () => { const a = rnd(5, 12), b = rnd(3, 8); return [a + b, `Martin prodal ametyst za ${a} Kč a růženín za ${b} Kč. Kolik korun dostal?`, `Martin predal ametyst za ${a} Kč a ruženín za ${b} Kč. Koľko korún dostal?`, `${a} + ${b} = ${a + b}`]; },
   ],
   2: [
     () => { const a = rnd(20, 60), b = rnd(10, 35); return [a + b, `Martin má ${a} korun. Za kamínky utržil ještě ${b} korun. Kolik korun má teď?`, `Martin má ${a} korún. Za kamienky zarobil ešte ${b} korún. Koľko korún má teraz?`, `${a} + ${b} = ${a + b}`]; },
     () => { const a = rnd(6, 10) * 10, b = rnd(20, a - 10); return [a - b, `Cesta na Karlův most měří ${a} metrů. Martin už ujel ${b} metrů. Kolik metrů mu zbývá?`, `Cesta ku Karlovmu mostu meria ${a} metrov. Martin už prešiel ${b} metrov. Koľko metrov mu zostáva?`, `${a} − ${b} = ${a - b}`]; },
     () => { const n = rnd(2, 5), per = rnd(2, 5), t = n * per; return [per, `Martin rozdal ${t} kamínků ${n} kamarádům, každému stejně. Kolik kamínků dostal každý?`, `Martin rozdal ${t} kamienkov ${n} kamarátom, každému rovnako. Koľko kamienkov dostal každý?`, `${t} : ${n} = ${per}`]; },
+    () => { const d = rnd(2, 5), k = rnd(5, 9); return [d * k, `Martin cvičí na kruzích ${d} ${pl(d, 'den', 'dny', 'dní')} v týdnu a pokaždé udělá ${k} shybů. Kolik shybů udělá za týden?`, `Martin cvičí na kruhoch ${d} ${pl(d, 'deň', 'dni', 'dní')} v týždni a zakaždým urobí ${k} zhybov. Koľko zhybov urobí za týždeň?`, `${d} · ${k} = ${d * k}`]; },
     () => { const n = rnd(2, 5), per = rnd(5, 10); return [n * per, `Martin má ${n} ${pl(n, 'krabičku', 'krabičky', 'krabiček')}. V každé je ${per} kamínků. Kolik kamínků má celkem?`, `Martin má ${n} ${pl(n, 'krabičku', 'krabičky', 'krabičiek')}. V každej je ${per} kamienkov. Koľko kamienkov má spolu?`, `${n} · ${per} = ${n * per}`]; },
   ],
   3: [
@@ -1110,6 +1125,7 @@ const WORD = {
     () => { const k = rnd(2, 5), d = rnd(2, 5); return [k * d, `Martin ujede na koloběžce každý den ${k} km. Kolik kilometrů ujede za ${d} ${pl(d, 'den', 'dny', 'dní')}?`, `Martin prejde na kolobežke každý deň ${k} km. Koľko kilometrov prejde za ${d} ${pl(d, 'deň', 'dni', 'dní')}?`, `${k} · ${d} = ${k * d}`]; },
     () => { const a = rnd(10, 30), b = rnd(5, 15); return [2 * a + b, `Kryštof má ${a} kamínků a Martin o ${b} víc. Kolik kamínků mají dohromady?`, `Kryštof má ${a} kamienkov a Martin o ${b} viac. Koľko kamienkov majú spolu?`, `${a} + ${b} = ${a + b}, ${a} + ${a + b} = ${2 * a + b}`]; },
     () => { const n = rnd(2, 5), p = rnd(5, 10); return [n * p, `Martin prodal ${n} ${pl(n, 'achát', 'acháty', 'achátů')} po ${p} Kč. Kolik korun utržil?`, `Martin predal ${n} ${pl(n, 'achát', 'acháty', 'achátov')} po ${p} Kč. Koľko korún zarobil?`, `${n} · ${p} = ${n * p}`]; },
+    () => { const t = rnd(15, 30), b = rnd(5, t - 3); return [t - b, `Trenér chce, aby Martin udělal na kruzích ${t} shybů. Martin jich už udělal ${b}. Kolik mu jich ještě chybí?`, `Tréner chce, aby Martin urobil na kruhoch ${t} zhybov. Martin ich už urobil ${b}. Koľko mu ešte chýba?`, `${t} − ${b} = ${t - b}`]; },
     () => { const p = rnd(12, 45); return [50 - p, `Kamínek stojí ${p} Kč. Zákazník platí mincí 50 Kč. Kolik mu Martin vrátí?`, `Kamienok stojí ${p} Kč. Zákazník platí mincou 50 Kč. Koľko mu Martin vráti?`, `50 − ${p} = ${50 - p}`]; },
   ],
 };
@@ -1120,6 +1136,44 @@ TASKS.word = (area, lv) => {
   choice(area, numOpts(ans, [ans + 10, ans - 10, ans + 1, ans - 1, ans + 2]), ans, `${PRAISE()} ${sol}.`, '', String,
     () => note(area, tr('Přečti si úlohu ještě jednou. Přibývá, nebo ubývá?', 'Prečítaj si úlohu ešte raz. Pribúda, alebo ubúda?')));
   ask(tr('Vyřeš slovní úlohu.', 'Vyrieš slovnú úlohu.'), text);
+};
+
+/* ===== Cvičení na kruzích ===== */
+function ringsSVG(eq = S.eq) {
+  const T = SHIRT[eq.sh] || SHIRT.sh_orange, skin = '#f6c9a4';
+  const stripes = eq.sh === 'sh_stripes' ? `<path d="M80 100 H120 M80 112 H120 M80 124 H120" stroke="#2563eb" stroke-width="5"/>` : '';
+  return `<svg class="chr rings" data-who="r" viewBox="0 0 200 200" aria-hidden="true"><g class="sw">
+    <line x1="64" y1="-60" x2="64" y2="36" stroke="#a16207" stroke-width="4"/><line x1="136" y1="-60" x2="136" y2="36" stroke="#a16207" stroke-width="4"/>
+    <circle cx="64" cy="46" r="11" fill="none" stroke="#78350f" stroke-width="6"/><circle cx="136" cy="46" r="11" fill="none" stroke="#78350f" stroke-width="6"/>
+    <g class="pp">
+      <path d="M64 42 L82 94 M136 42 L118 94" stroke="${skin}" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="64" cy="40" r="6" fill="${skin}"/><circle cx="136" cy="40" r="6" fill="${skin}"/>
+      <rect x="78" y="88" width="44" height="50" rx="16" fill="${T}" stroke="rgba(0,0,0,.12)" stroke-width="2"/>${stripes}
+      <rect x="80" y="130" width="40" height="22" rx="7" fill="#1e3a8a"/>
+      <rect x="84" y="148" width="13" height="34" rx="6" fill="${skin}"/><rect x="103" y="148" width="13" height="34" rx="6" fill="${skin}"/>
+      <ellipse cx="90" cy="184" rx="9" ry="5" fill="#111827"/><ellipse cx="110" cy="184" rx="9" ry="5" fill="#111827"/>
+      <rect x="94" y="80" width="12" height="10" fill="${skin}"/>
+      <circle cx="100" cy="64" r="20" fill="${skin}"/>
+      <path d="M80 62 Q80 42 100 42 Q120 42 120 62 Q112 50 100 52 Q90 50 80 62Z" fill="#6b3f1f"/>
+      <circle cx="93" cy="65" r="3" fill="#1f2937"/><circle cx="107" cy="65" r="3" fill="#1f2937"/>
+      <path d="M93 74 Q100 80 107 74" stroke="#7c2d12" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="88" cy="72" rx="4" ry="2.4" fill="#f9a8a8" opacity=".7"/><ellipse cx="112" cy="72" rx="4" ry="2.4" fill="#f9a8a8" opacity=".7"/>
+    </g></g></svg>`;
+}
+const MOVES = [['pull', 'Shyb!', 'Zhyb!', 'sw'], ['swing', 'Houpání!', 'Hojdanie!', 'sw'], ['flip', 'Salto!', 'Salto!', 'pp']];
+TASKS.rings = (area, lv) => {
+  if (G.reps == null) G.reps = 0;
+  const stage = el('div', 'card stage', ringsSVG() + `<div class="reps">💪 ${G.reps}</div>`); area.appendChild(stage);
+  const kind = pick(lv === 1 ? ['a', 's'] : lv === 2 ? ['a', 's', 'm'] : ['a', 's', 'm', 'd']);
+  let a, b, ans, op;
+  if (kind === 'a') { op = '+'; if (lv === 1) { a = rnd(2, 15); b = rnd(1, 20 - a); } else { a = rnd(12, 70); b = rnd(5, 99 - a); } ans = a + b; }
+  else if (kind === 's') { op = '−'; if (lv === 1) { a = rnd(6, 20); b = rnd(1, a - 1); } else { a = rnd(30, 99); b = rnd(5, a - 10); } ans = a - b; }
+  else { const r = pick(lv === 2 ? [2, 5, 10] : [2, 3, 4, 5, 6, 7, 8, 9, 10]), k = rnd(2, 10); if (kind === 'm') { op = '·'; a = k; b = r; ans = k * r; } else { op = ':'; a = k * r; b = r; ans = k; } }
+  area.appendChild(card(`${a} ${op} ${b} = <span class="blank">?</span>`));
+  const mv = pick(MOVES);
+  G.onOk = () => { G.reps++; stage.querySelector('.reps').textContent = `💪 ${G.reps}`; const g = stage.querySelector('.' + mv[3]); g.classList.remove(mv[0]); void g.getBoundingClientRect(); g.classList.add(mv[0]); };
+  choice(area, numOpts(ans, [ans + 1, ans - 1, ans + 10, ans - 10]), ans, `${tr(mv[1], mv[2])} ${a} ${op} ${b} = ${ans}.`);
+  ask(tr('Rychle spočítej a Martin udělá cvik na kruzích!', 'Rýchlo vypočítaj a Martin urobí cvik na kruhoch!'));
 };
 
 /* ===== 8) Tvrdé a měkké ===== */
@@ -1200,6 +1254,8 @@ const SENT = [ // {cs:[sentence, question, answer, wrong1, wrong2], sk:[...]}
   { cs: ['Večer Martin vyčistí koloběžku a jde spát.', 'Co Martin udělá večer?', 'vyčistí koloběžku', 'jde do školy', 'snídá'], sk: ['Večer Martin vyčistí kolobežku a ide spať.', 'Čo urobí Martin večer?', 'vyčistí kolobežku', 'ide do školy', 'raňajkuje'] },
   { cs: ['Kryštof je malý fialový krystal, který umí mluvit.', 'Kdo umí mluvit?', 'Kryštof', 'kámen u cesty', 'koloběžka'], sk: ['Kryštof je malý fialový kryštál, ktorý vie rozprávať.', 'Kto vie rozprávať?', 'Kryštof', 'kameň pri ceste', 'kolobežka'] },
   { cs: ['Z kopce jede Martin pomalu a opatrně.', 'Jak jede Martin z kopce?', 'pomalu', 'rychle', 'pozpátku'], sk: ['Z kopca ide Martin pomaly a opatrne.', 'Ako ide Martin z kopca?', 'pomaly', 'rýchlo', 'dozadu'] },
+  { cs: ['Martin chodí cvičit na kruhy do tělocvičny.', 'Kde Martin cvičí?', 'v tělocvičně', 'v bazénu', 'na zahradě'], sk: ['Martin chodí cvičiť na kruhy do telocvične.', 'Kde Martin cvičí?', 'v telocvični', 'v bazéne', 'v záhrade'] },
+  { cs: ['Na kruzích Martin udělal pět shybů.', 'Kolik shybů udělal?', '5', '2', '8'], sk: ['Na kruhoch Martin urobil päť zhybov.', 'Koľko zhybov urobil?', '5', '2', '8'] },
   { cs: ['V sobotu má Martin na trhu stánek s kamínky.', 'Kdy má Martin stánek?', 'v sobotu', 'v pondělí', 'v noci'], sk: ['V sobotu má Martin na trhu stánok s kamienkami.', 'Kedy má Martin stánok?', 'v sobotu', 'v pondelok', 'v noci'] },
 ];
 const PUNCT = {
