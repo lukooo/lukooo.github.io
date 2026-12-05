@@ -1,8 +1,8 @@
 /* Mudrlanti – service worker: aplikácia funguje aj bez internetu */
-const CACHE = 'mudrlanti-v1';
+const CACHE = 'mudrlanti-v2';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
-  'js/util.js', 'js/themes.js', 'js/content/math.js', 'js/content/slovak.js', 'js/content/english.js', 'js/app.js',
+  'js/util.js', 'js/themes.js', 'js/content/math.js', 'js/content/slovak.js', 'js/content/czech.js', 'js/content/english.js', 'js/app.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
 

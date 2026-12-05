@@ -89,4 +89,17 @@ M.U = {
 
   /** Otázka z banky – vyberie náhodnú položku a zavolá na ňu builder. */
   fromBank(bank, build) { return () => build(M.U.pick(bank)); },
+
+  /**
+   * Kontext generovania otázok.
+   * lang  – jazyk rozhrania a zadania ('cs' | 'sk')
+   * enAll – angličtina celá po anglicky
+   * T(sk, cs) – vráti text v aktuálnom jazyku
+   */
+  ctx(lang = 'cs', enAll = false) {
+    return { lang, enAll, T: (sk, cs) => (lang === 'cs' ? cs : sk) };
+  },
+
+  /** Názov v jazyku: buď reťazec, alebo pole [sk, cs]. */
+  tr(name, lang) { return Array.isArray(name) ? name[lang === 'cs' ? 1 : 0] : name; },
 };

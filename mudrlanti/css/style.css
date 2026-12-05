@@ -187,6 +187,20 @@ h1, h2, h3 { margin: 0; }
 .ch-body h3 { font-size: 1.1rem; margin-bottom: 4px; }
 .ch-body p { margin: 0; color: var(--muted); line-height: 1.4; }
 
+/* ---------- prepínače ---------- */
+.seg { display: inline-flex; background: #f3f4f6; border-radius: 999px; padding: 4px; gap: 4px; }
+.seg button { padding: 8px 14px; border-radius: 999px; font-weight: 800; color: var(--muted); }
+.seg button.on { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .15); }
+.seg.wide { display: flex; }
+.seg.wide button { flex: 1; font-size: .9rem; padding: 10px 8px; }
+.lang-corner { position: absolute; top: calc(env(safe-area-inset-top) + 14px); right: 16px; }
+.lang-corner .seg { background: rgba(255, 255, 255, .8); box-shadow: var(--shadow); }
+.welcome { position: relative; }
+.task-lang { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--card); border-radius: var(--radius); padding: 10px 14px; box-shadow: var(--shadow); margin: 8px 0 4px; }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+button.bubble { text-align: left; cursor: pointer; }
+.ch-say { flex: none; align-self: center; font-size: 1.3rem; width: 40px; height: 40px; border-radius: 50%; background: var(--bg1); }
+
 /* ---------- nastavenia ---------- */
 .toggle { display: flex; align-items: center; gap: 12px; font-size: 1.05rem; }
 .toggle input { width: 24px; height: 24px; accent-color: var(--primary); }

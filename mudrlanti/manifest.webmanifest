@@ -1,8 +1,8 @@
 {
-  "name": "Mudrlanti – učíme sa hrou",
+  "name": "Mudrlanti – učíme se hrou",
   "short_name": "Mudrlanti",
-  "description": "Vzdelávacia hra pre deti: matematika, slovenčina a angličtina od 1. po 9. ročník.",
-  "lang": "sk",
+  "description": "Vzdělávací hra pro děti: matematika, čeština a angličtina od 1. do 9. ročníku (CZ / SK).",
+  "lang": "cs",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

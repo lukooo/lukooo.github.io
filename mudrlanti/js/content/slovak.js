@@ -7,7 +7,7 @@
   const fill = (word) => {
     const m = word.match(/\[(.)\]/);
     const shown = word.replace(/\[.\]/, '_');
-    return q('Doplň správne písmeno:', m[1], [PAIR[m[1]]], { big: shown, after: word.replace(/[[\]]/g, '') });
+    return q('Doplň správne písmeno:', m[1], [PAIR[m[1]]], { big: shown, after: word.replace(/[[\]]/g, ''), say: [['sk', 'Doplň správne písmeno.']] });
   };
   const fillTopic = (bank) => () => fill(pick(bank));
 
@@ -174,8 +174,8 @@
   const G = {
     1: [
       { id: 'samohlasky', name: 'Samohlásky', icon: '🅰️', gen: () => q('Ktoré písmeno je samohláska?', pick(SAMOHLASKY), sample(SPOLUHLASKY, 3)) },
-      { id: 'prve', name: 'Prvé písmeno', icon: '🔤', gen: () => { const [e, w] = pick(PRVE); const L = w[0].toUpperCase(); return q(`Akým písmenom začína slovo?`, L, sample('ABCDEFGHJKLMNOPRSTUVZŽ'.split('').filter((x) => x !== L), 3), { big: e, after: w.toUpperCase() }); } },
-      { id: 'slabiky', name: 'Slabiky', icon: '👏', gen: () => { const [w, n] = pick(SLABIKY); return q(`Koľko slabík má slovo?`, n, [1, 2, 3, 4, 5].filter((x) => x !== n), { big: w.toUpperCase() }); } },
+      { id: 'prve', name: 'Prvé písmeno', icon: '🔤', gen: () => { const [e, w] = pick(PRVE); const L = w[0].toUpperCase(); return q(`Akým písmenom začína slovo?`, L, sample('ABCDEFGHJKLMNOPRSTUVZŽ'.split('').filter((x) => x !== L), 3), { big: e, after: w.toUpperCase(), say: [['sk', `Akým písmenom začína slovo ${w}?`]] }); } },
+      { id: 'slabiky', name: 'Slabiky', icon: '👏', gen: () => { const [w, n] = pick(SLABIKY); return q(`Koľko slabík má slovo?`, n, [1, 2, 3, 4, 5].filter((x) => x !== n), { big: w.toUpperCase(), say: [['sk', `Koľko slabík má slovo ${w}?`]] }); } },
     ],
     2: [
       { id: 'druhspol', name: 'Tvrdé, mäkké, obojaké', icon: '🧱', gen: () => { const [l, d] = pick(SPOLUHLASKY_DRUH); return q(`Aká je spoluhláska „${l}“?`, d, ['tvrdá', 'mäkká', 'obojaká']); } },
@@ -228,5 +228,5 @@
   };
 
   M.SUBJECTS = M.SUBJECTS || {};
-  M.SUBJECTS.sk = { id: 'sk', name: 'Slovenčina', icon: '📖', color: '#dc2626', grades: G };
+  M.SUBJECTS.sk = { id: 'sk', name: ['Slovenčina', 'Slovenština'], icon: '📖', color: '#dc2626', grades: G, lang: 'sk' };
 })();

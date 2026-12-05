@@ -1,55 +1,81 @@
 /* Mudrlanti – Angličtina 1. – 9. ročník
- * Slovíčka: [anglicky, slovensky, emoji (nepovinné)]
- * Pri slovíčkach aplikácia vie slovo aj vysloviť (🔊).
+ * Slovíčka: [anglicky, slovensky, česky, emoji (nepovinné)]
+ *
+ * Každá otázka má `say` – úseky [jazyk, text], ktoré hra prečíta nahlas: zadanie hlasom
+ * v jazyku hry (čeština / slovenčina), anglické slová anglickým hlasom.
+ * V režime „celé po anglicky“ (c.enAll) je zadanie napísané aj prečítané po anglicky.
  */
 (function () {
   const { pick, q, sample } = M.U;
+  const D = M.U.ctx('cs');
+  const blank = (s) => s.replace('___', '…');
+  const native = (w, c) => (c.lang === 'cs' ? w[2] : w[1]);
 
   /** Téma so slovíčkami – striedajú sa 3 typy otázok. */
   const vocab = (id, name, icon, words) => ({
     id, name, icon,
-    gen() {
+    gen(c = D) {
       const w = pick(words);
       const others = sample(words.filter((x) => x !== w), 3);
+      const enOpts = others.map((o) => o[0]);
+      const pic = w[3];
       const mode = Math.random();
-      if (w[2] && mode < 0.34) {
-        return q('Čo je to po anglicky?', w[0], others.map((o) => o[0]), { big: w[2], speakAfter: w[0] });
+      const L = c.lang;
+      if (c.enAll) {
+        // celé po anglicky: obrázok, preklad slova z materinčiny, počúvanie
+        if (pic && mode < 0.34) {
+          return q('What is this?', w[0], enOpts, { big: pic, speakAfter: w[0], say: [['en', 'What is this?']], en: true });
+        }
+        if (mode < 0.67) {
+          return q(`How do you say „${native(w, c)}“ in English?`, w[0], enOpts, { speakAfter: w[0], say: [['en', 'How do you say'], [L, native(w, c)], ['en', 'in English?']], en: true });
+        }
+        return q('Listen! Which word do you hear?', w[0], enOpts, { big: '🎧', speak: w[0], speakAfter: w[0], say: [['en', 'Listen! Which word do you hear?'], ['en', w[0]]], en: true });
+      }
+      if (pic && mode < 0.34) {
+        const t = c.T('Čo je to po anglicky?', 'Co je to anglicky?');
+        return q(t, w[0], enOpts, { big: pic, speakAfter: w[0], say: [[L, t]] });
       }
       if (mode < 0.67) {
-        return q(`Ako sa po anglicky povie „${w[1]}“?`, w[0], others.map((o) => o[0]), { speakAfter: w[0] });
+        const t = c.T(`Ako sa po anglicky povie „${w[1]}“?`, `Jak se anglicky řekne „${w[2]}“?`);
+        return q(t, w[0], enOpts, { speakAfter: w[0], say: [[L, t.replace(/[„“]/g, '')]] });
       }
-      return q('Čo to znamená po slovensky?', w[1], others.map((o) => o[1]), { speak: w[0], big: w[0] });
+      const t = c.T('Čo znamená slovo', 'Co znamená slovo');
+      return q(`${t} „${w[0]}“?`, native(w, c), others.map((o) => native(o, c)), { big: w[0], speak: w[0], say: [[L, t], ['en', w[0]]] });
     },
   });
 
   /** Gramatická téma z banky: [veta s ___, správne, [nesprávne]] */
   const grammar = (id, name, icon, bank, task) => ({
     id, name, icon,
-    gen() {
+    gen(c = D) {
       const [s, a, w] = pick(bank);
-      return q(`${task}\n${s}`, a, w, { speakAfter: s.replace('___', a) });
+      const t = c.enAll ? task[2] : c.T(task[0], task[1]);
+      return q(`${t}\n${s}`, a, w, { speakAfter: s.replace('___', a), say: [[c.enAll ? 'en' : c.lang, t], ['en', blank(s)]], en: !!c.enAll });
     },
   });
+  const FORM = ['Doplň správny tvar:', 'Doplň správný tvar:', 'Choose the correct form:'];
+  const WORD = ['Doplň správne slovo:', 'Doplň správné slovo:', 'Choose the correct word:'];
+  const PREP = ['Doplň predložku:', 'Doplň předložku:', 'Choose the preposition:'];
 
-  // ---------- slovíčka ----------
-  const COLORS = [['red', 'červená', '🔴'], ['blue', 'modrá', '🔵'], ['green', 'zelená', '🟢'], ['yellow', 'žltá', '🟡'], ['black', 'čierna', '⚫'], ['white', 'biela', '⚪'], ['orange', 'oranžová', '🟠'], ['purple', 'fialová', '🟣'], ['brown', 'hnedá', '🟤'], ['pink', 'ružová', '🩷']];
-  const NUMBERS = [['one', 'jeden', '1'], ['two', 'dva', '2'], ['three', 'tri', '3'], ['four', 'štyri', '4'], ['five', 'päť', '5'], ['six', 'šesť', '6'], ['seven', 'sedem', '7'], ['eight', 'osem', '8'], ['nine', 'deväť', '9'], ['ten', 'desať', '10']];
-  const ANIMALS = [['dog', 'pes', '🐶'], ['cat', 'mačka', '🐱'], ['bird', 'vták', '🐦'], ['fish', 'ryba', '🐟'], ['cow', 'krava', '🐮'], ['horse', 'kôň', '🐴'], ['pig', 'prasa', '🐷'], ['duck', 'kačka', '🦆'], ['mouse', 'myš', '🐭'], ['rabbit', 'zajac', '🐰'], ['frog', 'žaba', '🐸'], ['lion', 'lev', '🦁']];
-  const FAMILY = [['mother', 'mama', '👩'], ['father', 'otec', '👨'], ['sister', 'sestra', '👧'], ['brother', 'brat', '👦'], ['grandma', 'babka', '👵'], ['grandpa', 'dedko', '👴'], ['baby', 'bábätko', '👶']];
-  const BODY = [['head', 'hlava', '🙂'], ['eye', 'oko', '👁️'], ['ear', 'ucho', '👂'], ['nose', 'nos', '👃'], ['mouth', 'ústa', '👄'], ['hand', 'ruka', '✋'], ['leg', 'noha', '🦵'], ['foot', 'chodidlo', '🦶'], ['tooth', 'zub', '🦷']];
-  const FOOD = [['apple', 'jablko', '🍎'], ['bread', 'chlieb', '🍞'], ['milk', 'mlieko', '🥛'], ['water', 'voda', '💧'], ['cake', 'koláč', '🍰'], ['egg', 'vajce', '🥚'], ['cheese', 'syr', '🧀'], ['banana', 'banán', '🍌'], ['carrot', 'mrkva', '🥕'], ['ice cream', 'zmrzlina', '🍦']];
-  const SCHOOL = [['pencil', 'ceruzka', '✏️'], ['pen', 'pero', '🖊️'], ['book', 'kniha', '📕'], ['schoolbag', 'aktovka', '🎒'], ['ruler', 'pravítko', '📏'], ['scissors', 'nožnice', '✂️'], ['teacher', 'učiteľ', '🧑‍🏫'], ['chair', 'stolička', '🪑'], ['computer', 'počítač', '💻'], ['clock', 'hodiny', '🕒']];
-  const CLOTHES = [['T-shirt', 'tričko', '👕'], ['trousers', 'nohavice', '👖'], ['dress', 'šaty', '👗'], ['shoes', 'topánky', '👟'], ['hat', 'klobúk', '👒'], ['socks', 'ponožky', '🧦'], ['coat', 'kabát', '🧥'], ['gloves', 'rukavice', '🧤'], ['scarf', 'šál', '🧣']];
-  const HOUSE = [['kitchen', 'kuchyňa', '🍳'], ['bedroom', 'spálňa', '🛏️'], ['bathroom', 'kúpeľňa', '🛁'], ['door', 'dvere', '🚪'], ['window', 'okno', '🪟'], ['table', 'stôl'], ['garden', 'záhrada', '🌻'], ['sofa', 'gauč', '🛋️']];
-  const DAYS = [['Monday', 'pondelok'], ['Tuesday', 'utorok'], ['Wednesday', 'streda'], ['Thursday', 'štvrtok'], ['Friday', 'piatok'], ['Saturday', 'sobota'], ['Sunday', 'nedeľa']];
-  const MONTHS = [['January', 'január'], ['February', 'február'], ['March', 'marec'], ['April', 'apríl'], ['May', 'máj'], ['June', 'jún'], ['July', 'júl'], ['August', 'august'], ['September', 'september'], ['October', 'október'], ['November', 'november'], ['December', 'december']];
-  const WEATHER = [['sunny', 'slnečno', '☀️'], ['rainy', 'daždivo', '🌧️'], ['windy', 'veterno', '💨'], ['snowy', 'sneží', '❄️'], ['cloudy', 'zamračené', '☁️'], ['stormy', 'búrka', '⛈️'], ['hot', 'horúco', '🥵'], ['cold', 'zima (chladno)', '🥶']];
-  const VERBS = [['run', 'bežať', '🏃'], ['jump', 'skákať', '🤸'], ['swim', 'plávať', '🏊'], ['read', 'čítať', '📖'], ['write', 'písať', '✍️'], ['sing', 'spievať', '🎤'], ['eat', 'jesť', '🍽️'], ['drink', 'piť', '🥤'], ['sleep', 'spať', '😴'], ['play', 'hrať sa', '🎮'], ['dance', 'tancovať', '💃'], ['cook', 'variť', '👩‍🍳']];
-  const JOBS = [['doctor', 'lekár', '🧑‍⚕️'], ['teacher', 'učiteľ', '🧑‍🏫'], ['farmer', 'farmár', '🧑‍🌾'], ['driver', 'vodič', '🚕'], ['cook', 'kuchár', '🧑‍🍳'], ['firefighter', 'hasič', '🧑‍🚒'], ['police officer', 'policajt', '👮'], ['pilot', 'pilot', '🧑‍✈️'], ['singer', 'spevák', '🧑‍🎤']];
-  const TOWN = [['library', 'knižnica', '📚'], ['hospital', 'nemocnica', '🏥'], ['post office', 'pošta', '🏤'], ['station', 'stanica', '🚉'], ['bank', 'banka', '🏦'], ['museum', 'múzeum', '🏛️'], ['park', 'park', '🌳'], ['supermarket', 'obchod (supermarket)', '🛒'], ['cinema', 'kino', '🎬'], ['church', 'kostol', '⛪']];
-  const FEELINGS = [['happy', 'šťastný', '😀'], ['sad', 'smutný', '😢'], ['angry', 'nahnevaný', '😠'], ['tired', 'unavený', '🥱'], ['scared', 'vystrašený', '😨'], ['bored', 'znudený', '😑'], ['excited', 'nadšený', '🤩'], ['surprised', 'prekvapený', '😮'], ['proud', 'hrdý'], ['worried', 'ustarostený', '😟']];
-  const NATURE = [['mountain', 'hora', '⛰️'], ['river', 'rieka', '🏞️'], ['forest', 'les', '🌲'], ['lake', 'jazero'], ['island', 'ostrov', '🏝️'], ['desert', 'púšť', '🏜️'], ['sea', 'more', '🌊'], ['volcano', 'sopka', '🌋'], ['waterfall', 'vodopád'], ['field', 'pole', '🌾']];
-  const PHRASAL = [['look after', 'starať sa o'], ['give up', 'vzdať sa'], ['find out', 'zistiť'], ['turn on', 'zapnúť'], ['turn off', 'vypnúť'], ['get up', 'vstať'], ['put on', 'obliecť si'], ['look for', 'hľadať'], ['give back', 'vrátiť'], ['take off', 'vyzliecť si / vzlietnuť'], ['come back', 'vrátiť sa'], ['wake up', 'zobudiť sa']];
+  // ---------- slovíčka: [en, sk, cs, emoji] ----------
+  const COLORS = [['red', 'červená', 'červená', '🔴'], ['blue', 'modrá', 'modrá', '🔵'], ['green', 'zelená', 'zelená', '🟢'], ['yellow', 'žltá', 'žlutá', '🟡'], ['black', 'čierna', 'černá', '⚫'], ['white', 'biela', 'bílá', '⚪'], ['orange', 'oranžová', 'oranžová', '🟠'], ['purple', 'fialová', 'fialová', '🟣'], ['brown', 'hnedá', 'hnědá', '🟤'], ['pink', 'ružová', 'růžová', '🩷']];
+  const NUMBERS = [['one', 'jeden', 'jedna', '1'], ['two', 'dva', 'dva', '2'], ['three', 'tri', 'tři', '3'], ['four', 'štyri', 'čtyři', '4'], ['five', 'päť', 'pět', '5'], ['six', 'šesť', 'šest', '6'], ['seven', 'sedem', 'sedm', '7'], ['eight', 'osem', 'osm', '8'], ['nine', 'deväť', 'devět', '9'], ['ten', 'desať', 'deset', '10']];
+  const ANIMALS = [['dog', 'pes', 'pes', '🐶'], ['cat', 'mačka', 'kočka', '🐱'], ['bird', 'vták', 'pták', '🐦'], ['fish', 'ryba', 'ryba', '🐟'], ['cow', 'krava', 'kráva', '🐮'], ['horse', 'kôň', 'kůň', '🐴'], ['pig', 'prasa', 'prase', '🐷'], ['duck', 'kačka', 'kachna', '🦆'], ['mouse', 'myš', 'myš', '🐭'], ['rabbit', 'zajac', 'králík', '🐰'], ['frog', 'žaba', 'žába', '🐸'], ['lion', 'lev', 'lev', '🦁']];
+  const FAMILY = [['mother', 'mama', 'maminka', '👩'], ['father', 'otec', 'tatínek', '👨'], ['sister', 'sestra', 'sestra', '👧'], ['brother', 'brat', 'bratr', '👦'], ['grandma', 'babka', 'babička', '👵'], ['grandpa', 'dedko', 'dědeček', '👴'], ['baby', 'bábätko', 'miminko', '👶']];
+  const BODY = [['head', 'hlava', 'hlava', '🙂'], ['eye', 'oko', 'oko', '👁️'], ['ear', 'ucho', 'ucho', '👂'], ['nose', 'nos', 'nos', '👃'], ['mouth', 'ústa', 'pusa', '👄'], ['hand', 'ruka', 'ruka', '✋'], ['leg', 'noha', 'noha', '🦵'], ['foot', 'chodidlo', 'chodidlo', '🦶'], ['tooth', 'zub', 'zub', '🦷']];
+  const FOOD = [['apple', 'jablko', 'jablko', '🍎'], ['bread', 'chlieb', 'chleba', '🍞'], ['milk', 'mlieko', 'mléko', '🥛'], ['water', 'voda', 'voda', '💧'], ['cake', 'koláč', 'dort', '🍰'], ['egg', 'vajce', 'vejce', '🥚'], ['cheese', 'syr', 'sýr', '🧀'], ['banana', 'banán', 'banán', '🍌'], ['carrot', 'mrkva', 'mrkev', '🥕'], ['ice cream', 'zmrzlina', 'zmrzlina', '🍦']];
+  const SCHOOL = [['pencil', 'ceruzka', 'tužka', '✏️'], ['pen', 'pero', 'propiska', '🖊️'], ['book', 'kniha', 'kniha', '📕'], ['schoolbag', 'aktovka', 'aktovka', '🎒'], ['ruler', 'pravítko', 'pravítko', '📏'], ['scissors', 'nožnice', 'nůžky', '✂️'], ['teacher', 'učiteľ', 'učitel', '🧑‍🏫'], ['chair', 'stolička', 'židle', '🪑'], ['computer', 'počítač', 'počítač', '💻'], ['clock', 'hodiny', 'hodiny', '🕒']];
+  const CLOTHES = [['T-shirt', 'tričko', 'tričko', '👕'], ['trousers', 'nohavice', 'kalhoty', '👖'], ['dress', 'šaty', 'šaty', '👗'], ['shoes', 'topánky', 'boty', '👟'], ['hat', 'klobúk', 'klobouk', '👒'], ['socks', 'ponožky', 'ponožky', '🧦'], ['coat', 'kabát', 'kabát', '🧥'], ['gloves', 'rukavice', 'rukavice', '🧤'], ['scarf', 'šál', 'šála', '🧣']];
+  const HOUSE = [['kitchen', 'kuchyňa', 'kuchyně', '🍳'], ['bedroom', 'spálňa', 'ložnice', '🛏️'], ['bathroom', 'kúpeľňa', 'koupelna', '🛁'], ['door', 'dvere', 'dveře', '🚪'], ['window', 'okno', 'okno', '🪟'], ['table', 'stôl', 'stůl'], ['garden', 'záhrada', 'zahrada', '🌻'], ['sofa', 'gauč', 'gauč', '🛋️']];
+  const DAYS = [['Monday', 'pondelok', 'pondělí'], ['Tuesday', 'utorok', 'úterý'], ['Wednesday', 'streda', 'středa'], ['Thursday', 'štvrtok', 'čtvrtek'], ['Friday', 'piatok', 'pátek'], ['Saturday', 'sobota', 'sobota'], ['Sunday', 'nedeľa', 'neděle']];
+  const MONTHS = [['January', 'január', 'leden'], ['February', 'február', 'únor'], ['March', 'marec', 'březen'], ['April', 'apríl', 'duben'], ['May', 'máj', 'květen'], ['June', 'jún', 'červen'], ['July', 'júl', 'červenec'], ['August', 'august', 'srpen'], ['September', 'september', 'září'], ['October', 'október', 'říjen'], ['November', 'november', 'listopad'], ['December', 'december', 'prosinec']];
+  const WEATHER = [['sunny', 'slnečno', 'slunečno', '☀️'], ['rainy', 'daždivo', 'deštivo', '🌧️'], ['windy', 'veterno', 'větrno', '💨'], ['snowy', 'sneží', 'sněží', '❄️'], ['cloudy', 'zamračené', 'zataženo', '☁️'], ['stormy', 'búrka', 'bouřka', '⛈️'], ['hot', 'horúco', 'horko', '🥵'], ['cold', 'chladno', 'zima', '🥶']];
+  const VERBS = [['run', 'bežať', 'běhat', '🏃'], ['jump', 'skákať', 'skákat', '🤸'], ['swim', 'plávať', 'plavat', '🏊'], ['read', 'čítať', 'číst', '📖'], ['write', 'písať', 'psát', '✍️'], ['sing', 'spievať', 'zpívat', '🎤'], ['eat', 'jesť', 'jíst', '🍽️'], ['drink', 'piť', 'pít', '🥤'], ['sleep', 'spať', 'spát', '😴'], ['play', 'hrať sa', 'hrát si', '🎮'], ['dance', 'tancovať', 'tancovat', '💃'], ['cook', 'variť', 'vařit', '👩‍🍳']];
+  const JOBS = [['doctor', 'lekár', 'lékař', '🧑‍⚕️'], ['teacher', 'učiteľ', 'učitel', '🧑‍🏫'], ['farmer', 'farmár', 'farmář', '🧑‍🌾'], ['driver', 'vodič', 'řidič', '🚕'], ['cook', 'kuchár', 'kuchař', '🧑‍🍳'], ['firefighter', 'hasič', 'hasič', '🧑‍🚒'], ['police officer', 'policajt', 'policista', '👮'], ['pilot', 'pilot', 'pilot', '🧑‍✈️'], ['singer', 'spevák', 'zpěvák', '🧑‍🎤']];
+  const TOWN = [['library', 'knižnica', 'knihovna', '📚'], ['hospital', 'nemocnica', 'nemocnice', '🏥'], ['post office', 'pošta', 'pošta', '🏤'], ['station', 'stanica', 'nádraží', '🚉'], ['bank', 'banka', 'banka', '🏦'], ['museum', 'múzeum', 'muzeum', '🏛️'], ['park', 'park', 'park', '🌳'], ['supermarket', 'supermarket', 'supermarket', '🛒'], ['cinema', 'kino', 'kino', '🎬'], ['church', 'kostol', 'kostel', '⛪']];
+  const FEELINGS = [['happy', 'šťastný', 'šťastný', '😀'], ['sad', 'smutný', 'smutný', '😢'], ['angry', 'nahnevaný', 'naštvaný', '😠'], ['tired', 'unavený', 'unavený', '🥱'], ['scared', 'vystrašený', 'vyděšený', '😨'], ['bored', 'znudený', 'znuděný', '😑'], ['excited', 'nadšený', 'nadšený', '🤩'], ['surprised', 'prekvapený', 'překvapený', '😮'], ['proud', 'hrdý', 'hrdý'], ['worried', 'ustarostený', 'ustaraný', '😟']];
+  const NATURE = [['mountain', 'hora', 'hora', '⛰️'], ['river', 'rieka', 'řeka', '🏞️'], ['forest', 'les', 'les', '🌲'], ['lake', 'jazero', 'jezero'], ['island', 'ostrov', 'ostrov', '🏝️'], ['desert', 'púšť', 'poušť', '🏜️'], ['sea', 'more', 'moře', '🌊'], ['volcano', 'sopka', 'sopka', '🌋'], ['waterfall', 'vodopád', 'vodopád'], ['field', 'pole', 'pole', '🌾']];
+  const PHRASAL = [['look after', 'starať sa o', 'starat se o'], ['give up', 'vzdať sa', 'vzdát se'], ['find out', 'zistiť', 'zjistit'], ['turn on', 'zapnúť', 'zapnout'], ['turn off', 'vypnúť', 'vypnout'], ['get up', 'vstať', 'vstát'], ['put on', 'obliecť si', 'obléct si'], ['look for', 'hľadať', 'hledat'], ['give back', 'vrátiť', 'vrátit'], ['take off', 'vyzliecť si', 'svléct si'], ['come back', 'vrátiť sa', 'vrátit se'], ['wake up', 'zobudiť sa', 'probudit se']];
 
   // ---------- gramatika ----------
   const TO_BE = [
@@ -69,9 +95,9 @@
     ['My dad ___ in a bank.', 'works', ['work', 'is work', 'working']], ['They ___ football now.', 'are playing', ['play', 'plays', 'played']],
   ];
   const PREPOSITIONS = [
-    ['The cat is ___ the box. (v)', 'in', ['on', 'under', 'behind']], ['The book is ___ the table. (na)', 'on', ['in', 'under', 'between']],
-    ['The ball is ___ the chair. (pod)', 'under', ['on', 'in', 'next to']], ['The dog is ___ the tree. (za)', 'behind', ['in front of', 'on', 'in']],
-    ['The shop is ___ the bank. (vedľa)', 'next to', ['behind', 'under', 'in']], ['Tom sits ___ Anna and Eva. (medzi)', 'between', ['next to', 'on', 'behind']],
+    ['The cat is ___ the box.', 'in', ['on', 'under', 'behind']], ['The book is ___ the table.', 'on', ['in', 'under', 'between']],
+    ['The ball is ___ the chair.', 'under', ['on', 'in', 'next to']], ['The dog is ___ the tree.', 'behind', ['in front of', 'on', 'in']],
+    ['The shop is ___ the bank.', 'next to', ['behind', 'under', 'in']], ['Tom sits ___ Anna and Eva.', 'between', ['next to', 'on', 'behind']],
   ];
   const IRREGULAR = [
     ['go', 'went'], ['see', 'saw'], ['eat', 'ate'], ['buy', 'bought'], ['come', 'came'], ['take', 'took'], ['make', 'made'], ['write', 'wrote'],
@@ -90,9 +116,9 @@
     ['I ___ seen this film before.', 'have', ['has', 'am', 'did']], ['She has ___ a letter to her friend.', 'written', ['wrote', 'write', 'writed']],
   ];
   const MODALS = [
-    ['You ___ wear a seatbelt in the car. (musíš)', 'must', ['can', 'may', 'would']], ['___ I open the window? (môžem)', 'Can', ['Must', 'Should', 'Will']],
-    ['You ___ see a doctor. (mal by si)', 'should', ['can', 'may', 'will']], ["You ___ smoke here. (nesmieš)", "mustn't", ["don't have to", "can", "should"]],
-    ['I ___ swim when I was five. (vedel som)', 'could', ['can', 'must', 'should']], ["It's Sunday. You ___ go to school. (nemusíš)", "don't have to", ["mustn't", "can't", "shouldn't"]],
+    ['You ___ wear a seatbelt in the car.', 'must', ['can', 'may', 'would']], ['___ I open the window, please?', 'Can', ['Must', 'Should', 'Will']],
+    ["You look ill. You ___ see a doctor.", 'should', ['can', 'may', 'will']], ["It's dangerous. You ___ swim here.", "mustn't", ["don't have to", 'can', 'should']],
+    ['I ___ swim when I was five.', 'could', ['can', 'must', 'should']], ["It's Sunday. You ___ go to school.", "don't have to", ["mustn't", "can't", "shouldn't"]],
   ];
   const FUTURE = [
     ['Look at the clouds! It ___ rain.', 'is going to', ['will', 'goes to', 'is']], ["I'm thirsty. – I ___ get you some water.", "'ll", ['am going to', 'go to', 'was']],
@@ -113,30 +139,35 @@
   ];
 
   const pastQ = {
-    id: 'past', name: 'Minulý čas – nepravidelné slovesá', icon: '⏪',
-    gen() {
+    id: 'past', name: ['Minulý čas – nepravidelné slovesá', 'Minulý čas – nepravidelná slovesa'], icon: '⏪',
+    gen(c = D) {
       const [inf, past] = pick(IRREGULAR);
       const wrongs = [inf + 'ed', ...sample(IRREGULAR.filter((x) => x[0] !== inf).map((x) => x[1]), 2)];
-      return q(`Aký je minulý čas slovesa „${inf}“?`, past, wrongs, { speakAfter: `${inf}, ${past}` });
+      const t = c.enAll ? 'What is the past tense of' : c.T('Aký je minulý čas slovesa', 'Jaký je minulý čas slovesa');
+      return q(`${t} „${inf}“?`, past, wrongs, { speakAfter: `${inf}, ${past}`, say: [[c.enAll ? 'en' : c.lang, t], ['en', inf]], en: !!c.enAll });
     },
   };
   const compareQ = {
-    id: 'compare', name: 'Stupňovanie prídavných mien', icon: '📶',
-    gen() { const [a, c, w] = pick(COMPARE); return q(`Aký je 2. stupeň slova „${a}“?`, c, w, { speakAfter: `${a}, ${c}` }); },
+    id: 'compare', name: ['Stupňovanie prídavných mien', 'Stupňování přídavných jmen'], icon: '📶',
+    gen(c = D) {
+      const [a, x, w] = pick(COMPARE);
+      const t = c.enAll ? 'What is the comparative of' : c.T('Aký je 2. stupeň slova', 'Jaký je 2. stupeň slova');
+      return q(`${t} „${a}“?`, x, w, { speakAfter: `${a}, ${x}`, say: [[c.enAll ? 'en' : c.lang, t], ['en', a]], en: !!c.enAll });
+    },
   };
 
   const G = {
-    1: [vocab('colors', 'Farby', '🎨', COLORS), vocab('numbers', 'Čísla 1 – 10', '🔢', NUMBERS), vocab('animals', 'Zvieratká', '🐶', ANIMALS)],
-    2: [vocab('family', 'Rodina', '👨‍👩‍👧', FAMILY), vocab('body', 'Telo', '🙂', BODY), vocab('food', 'Jedlo', '🍎', FOOD)],
-    3: [vocab('school', 'Škola', '🎒', SCHOOL), vocab('clothes', 'Oblečenie', '👕', CLOTHES), vocab('house', 'Dom', '🏠', HOUSE)],
-    4: [vocab('days', 'Dni v týždni', '📅', DAYS), vocab('months', 'Mesiace', '🗓️', MONTHS), vocab('weather', 'Počasie', '⛅', WEATHER), grammar('tobe', 'Sloveso „to be“', '🟰', TO_BE, 'Doplň správny tvar:')],
-    5: [vocab('verbs', 'Činnosti (slovesá)', '🏃', VERBS), vocab('jobs', 'Povolania', '🧑‍⚕️', JOBS), grammar('havegot', 'Have got / has got', '🎁', HAVE_GOT, 'Doplň správny tvar:'), grammar('prep', 'Predložky', '📦', PREPOSITIONS, 'Doplň predložku:')],
-    6: [vocab('town', 'V meste', '🏙️', TOWN), grammar('present', 'Prítomný čas jednoduchý a priebehový', '⏳', PRESENT, 'Doplň správny tvar:'), vocab('nature6', 'Príroda', '🌲', NATURE)],
-    7: [pastQ, compareQ, vocab('feelings', 'Pocity', '😀', FEELINGS)],
-    8: [grammar('perfect', 'Predprítomný čas (present perfect)', '✅', PERFECT, 'Doplň správny tvar:'), grammar('modals', 'Modálne slovesá', '🔑', MODALS, 'Doplň správne slovo:'), grammar('future', 'Will / going to', '🔮', FUTURE, 'Doplň správny tvar:')],
-    9: [grammar('cond', 'Podmienkové vety', '❓', CONDITIONALS, 'Doplň správny tvar:'), grammar('passive', 'Trpný rod (passive)', '🔁', PASSIVE, 'Doplň správny tvar:'), vocab('phrasal', 'Frázové slovesá', '🧷', PHRASAL)],
+    1: [vocab('colors', ['Farby', 'Barvy'], '🎨', COLORS), vocab('numbers', ['Čísla 1 – 10', 'Čísla 1 – 10'], '🔢', NUMBERS), vocab('animals', ['Zvieratká', 'Zvířátka'], '🐶', ANIMALS)],
+    2: [vocab('family', ['Rodina', 'Rodina'], '👨‍👩‍👧', FAMILY), vocab('body', ['Telo', 'Tělo'], '🙂', BODY), vocab('food', ['Jedlo', 'Jídlo'], '🍎', FOOD)],
+    3: [vocab('school', ['Škola', 'Škola'], '🎒', SCHOOL), vocab('clothes', ['Oblečenie', 'Oblečení'], '👕', CLOTHES), vocab('house', ['Dom', 'Dům'], '🏠', HOUSE)],
+    4: [vocab('days', ['Dni v týždni', 'Dny v týdnu'], '📅', DAYS), vocab('months', ['Mesiace', 'Měsíce'], '🗓️', MONTHS), vocab('weather', ['Počasie', 'Počasí'], '⛅', WEATHER), grammar('tobe', ['Sloveso „to be“', 'Sloveso „to be“'], '🟰', TO_BE, FORM)],
+    5: [vocab('verbs', ['Činnosti (slovesá)', 'Činnosti (slovesa)'], '🏃', VERBS), vocab('jobs', ['Povolania', 'Povolání'], '🧑‍⚕️', JOBS), grammar('havegot', ['Have got / has got', 'Have got / has got'], '🎁', HAVE_GOT, FORM), grammar('prep', ['Predložky', 'Předložky'], '📦', PREPOSITIONS, PREP)],
+    6: [vocab('town', ['V meste', 'Ve městě'], '🏙️', TOWN), grammar('present', ['Prítomný čas jednoduchý a priebehový', 'Přítomný čas prostý a průběhový'], '⏳', PRESENT, FORM), vocab('nature6', ['Príroda', 'Příroda'], '🌲', NATURE)],
+    7: [pastQ, compareQ, vocab('feelings', ['Pocity', 'Pocity'], '😀', FEELINGS)],
+    8: [grammar('perfect', ['Predprítomný čas (present perfect)', 'Předpřítomný čas (present perfect)'], '✅', PERFECT, FORM), grammar('modals', ['Modálne slovesá', 'Modální slovesa'], '🔑', MODALS, WORD), grammar('future', ['Will / going to', 'Will / going to'], '🔮', FUTURE, FORM)],
+    9: [grammar('cond', ['Podmienkové vety', 'Podmínkové věty'], '❓', CONDITIONALS, FORM), grammar('passive', ['Trpný rod (passive)', 'Trpný rod (passive)'], '🔁', PASSIVE, FORM), vocab('phrasal', ['Frázové slovesá', 'Frázová slovesa'], '🧷', PHRASAL)],
   };
 
   M.SUBJECTS = M.SUBJECTS || {};
-  M.SUBJECTS.en = { id: 'en', name: 'Angličtina', icon: '🗣️', color: '#059669', grades: G };
+  M.SUBJECTS.en = { id: 'en', name: ['Angličtina', 'Angličtina'], icon: '🗣️', color: '#059669', grades: G, english: true };
 })();
